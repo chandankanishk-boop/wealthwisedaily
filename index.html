@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthWise Daily – Smart Money Tips & Personal Finance</title>
+<meta name="description" content="WealthWise Daily helps you save more, invest smarter, and build lasting wealth with practical, easy-to-follow money tips.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a6b3c;
+  --green-light: #22c55e;
+  --green-pale: #dcfce7;
+  --cream: #fafaf7;
+  --paper: #f4f1ea;
+  --ink: #1a1a14;
+  --ink2: #3d3d30;
+  --ink3: #6b6b58;
+  --border: #e0ddd4;
+  --white: #ffffff;
+  --red: #dc2626;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* PAGE SYSTEM */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ========== NAV ========== */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--ink);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--ink); cursor: pointer;
+  letter-spacing: -0.03em;
+}
+.logo span { color: var(--green); }
+.nav-links { display: flex; gap: 4px; }
+.nav-links button {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--ink2); padding: 6px 14px;
+  border-radius: 4px; transition: background 0.2s, color 0.2s;
+}
+.nav-links button:hover, .nav-links button.active {
+  background: var(--ink); color: var(--white);
+}
+
+/* ========== HOME PAGE ========== */
+.hero {
+  background: var(--ink);
+  color: var(--white);
+  padding: 80px 24px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '$$$';
+  position: absolute; top: -20px; right: -20px;
+  font-family: 'Fraunces', serif;
+  font-size: 220px; font-weight: 900;
+  color: rgba(255,255,255,0.03);
+  line-height: 1; pointer-events: none;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--green-light); color: var(--ink);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(38px, 7vw, 80px);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 700px; margin: 0 auto 20px;
+}
+.hero h1 em { font-style: italic; color: var(--green-light); }
+.hero p {
+  font-size: 18px; color: rgba(255,255,255,0.65);
+  max-width: 500px; margin: 0 auto 36px;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--green-light); color: var(--ink);
+  border: none; padding: 14px 28px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500; font-size: 15px;
+  border-radius: 4px; cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3); padding: 14px 28px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500; font-size: 15px;
+  border-radius: 4px; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.btn-outline:hover { border-color: var(--white); }
+
+/* AD PLACEHOLDER */
+.ad-banner {
+  background: var(--paper);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  text-align: center;
+  padding: 20px;
+  color: var(--ink3);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 32px auto;
+  max-width: 728px;
+}
+.ad-banner-tall {
+  background: var(--paper);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink3);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-height: 250px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--green);
+  display: flex; justify-content: center; gap: 60px;
+  padding: 24px; flex-wrap: wrap;
+}
+.stat { text-align: center; color: var(--white); }
+.stat-n { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 900; display: block; }
+.stat-l { font-size: 12px; opacity: 0.7; letter-spacing: 0.08em; }
+
+/* ARTICLES GRID */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 2px solid var(--ink); padding-bottom: 10px;
+  margin: 56px 0 28px;
+}
+.section-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 26px; font-weight: 900; color: var(--ink);
+}
+.see-all {
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; color: var(--green); font-weight: 500;
+  text-decoration: underline;
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.article-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.article-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.card-thumb {
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+}
+.card-body { padding: 20px; }
+.card-cat {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 8px;
+}
+.card-body h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 600;
+  color: var(--ink); line-height: 1.3; margin-bottom: 8px;
+}
+.card-body p { font-size: 14px; color: var(--ink3); }
+.card-meta { font-size: 12px; color: var(--ink3); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* NEWSLETTER */
+.newsletter {
+  background: var(--ink); color: var(--white);
+  padding: 56px 24px; text-align: center;
+  margin: 56px 0;
+}
+.newsletter h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 34px; font-weight: 900; margin-bottom: 12px;
+}
+.newsletter p { color: rgba(255,255,255,0.6); margin-bottom: 28px; }
+.nl-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+.nl-form input {
+  flex: 1; padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: var(--white); border-radius: 4px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+}
+.nl-form input::placeholder { color: rgba(255,255,255,0.4); }
+.nl-form button {
+  background: var(--green-light); color: var(--ink);
+  border: none; padding: 12px 20px;
+  font-weight: 500; border-radius: 4px; cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ========== ARTICLE PAGE ========== */
+.article-layout {
+  max-width: 1100px; margin: 0 auto; padding: 48px 24px;
+  display: grid; grid-template-columns: 1fr 280px; gap: 48px;
+}
+.article-main {}
+.article-sidebar {}
+
+.back-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; color: var(--green); font-weight: 500;
+  margin-bottom: 24px; display: flex; align-items: center; gap: 6px;
+}
+.article-cat {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 12px;
+}
+.article-main h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 900; color: var(--ink); line-height: 1.15;
+  margin-bottom: 16px;
+}
+.article-byline {
+  font-size: 13px; color: var(--ink3);
+  padding-bottom: 20px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.article-body h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 600; color: var(--ink);
+  margin: 36px 0 14px;
+}
+.article-body h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 600; color: var(--ink);
+  margin: 28px 0 10px;
+}
+.article-body p { margin-bottom: 18px; color: var(--ink2); }
+.article-body ul, .article-body ol {
+  padding-left: 22px; margin-bottom: 18px;
+}
+.article-body li { margin-bottom: 8px; }
+.article-body strong { color: var(--ink); font-weight: 500; }
+.highlight-box {
+  background: var(--green-pale); border-left: 4px solid var(--green);
+  padding: 18px 20px; border-radius: 0 6px 6px 0; margin: 28px 0;
+}
+.highlight-box p { margin: 0; font-size: 15px; }
+
+.sidebar-widget {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 22px; margin-bottom: 24px;
+}
+.sidebar-widget h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 600; color: var(--ink);
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-link {
+  display: block; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px; color: var(--ink2);
+  cursor: pointer; transition: color 0.2s;
+  text-decoration: none;
+}
+.sidebar-link:last-child { border-bottom: none; }
+.sidebar-link:hover { color: var(--green); }
+
+/* ========== ABOUT PAGE ========== */
+.simple-page { max-width: 720px; margin: 0 auto; padding: 60px 24px; }
+.simple-page h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 54px); font-weight: 900;
+  color: var(--ink); margin-bottom: 8px;
+}
+.simple-page .lead {
+  font-size: 18px; color: var(--ink3); margin-bottom: 36px;
+  padding-bottom: 36px; border-bottom: 1px solid var(--border);
+}
+.simple-page h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 600; color: var(--ink);
+  margin: 32px 0 12px;
+}
+.simple-page p { margin-bottom: 16px; }
+.team-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px; display: flex; gap: 20px;
+  align-items: flex-start; margin-top: 20px;
+}
+.team-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--green); display: flex; align-items: center;
+  justify-content: center; font-size: 28px; flex-shrink: 0;
+}
+.team-info h3 { font-family: 'Fraunces', serif; font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+.team-info p { font-size: 14px; color: var(--ink3); margin: 0; }
+
+/* ========== CONTACT PAGE ========== */
+.contact-grid {
+  max-width: 900px; margin: 0 auto; padding: 60px 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+}
+.contact-info h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 900; color: var(--ink); margin-bottom: 16px;
+}
+.contact-info p { color: var(--ink3); margin-bottom: 24px; }
+.contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+.contact-icon { font-size: 22px; margin-top: 2px; }
+.contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink3); }
+.contact-val { font-size: 15px; color: var(--ink); font-weight: 500; }
+.contact-form h2 { font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink); margin-bottom: 20px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--ink); }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: 4px;
+  font-family: 'Instrument Sans', sans-serif; font-size: 14px;
+  background: var(--white); color: var(--ink);
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--green);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.submit-btn {
+  background: var(--ink); color: var(--white);
+  border: none; padding: 13px 28px; border-radius: 4px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500; font-size: 15px; cursor: pointer;
+  width: 100%; transition: background 0.2s;
+}
+.submit-btn:hover { background: var(--green); }
+
+/* ========== PRIVACY PAGE ========== */
+.privacy-page { max-width: 760px; margin: 0 auto; padding: 60px 24px; }
+.privacy-page h1 { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+.privacy-page .updated { font-size: 13px; color: var(--ink3); margin-bottom: 36px; }
+.privacy-page h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin: 32px 0 12px; }
+.privacy-page p, .privacy-page li { margin-bottom: 14px; font-size: 15px; }
+.privacy-page ul { padding-left: 20px; }
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.5);
+  padding: 48px 24px 24px;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+  padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+}
+.footer-brand .logo { color: var(--white); font-size: 24px; margin-bottom: 12px; }
+.footer-brand p { font-size: 14px; line-height: 1.6; }
+.footer-col h5 { color: var(--white); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; margin-bottom: 14px; }
+.footer-col button {
+  display: block; background: none; border: none;
+  color: rgba(255,255,255,0.5); font-size: 14px;
+  font-family: 'Instrument Sans', sans-serif;
+  cursor: pointer; padding: 4px 0; text-align: left;
+  transition: color 0.2s;
+}
+.footer-col button:hover { color: var(--white); }
+.footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .article-layout { grid-template-columns: 1fr; }
+  .article-sidebar { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .nav-links button { padding: 6px 8px; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .stats-bar { gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">Wealth<span>Wise</span> Daily</div>
+    <div class="nav-links">
+      <button onclick="showPage('home')" id="nav-home" class="active">Home</button>
+      <button onclick="showPage('about')" id="nav-about">About</button>
+      <button onclick="showPage('contact')" id="nav-contact">Contact</button>
+      <button onclick="showPage('privacy')" id="nav-privacy">Privacy</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-tag">Your #1 Personal Finance Resource</div>
+    <h1>Make Your Money <em>Work Harder</em> For You</h1>
+    <p>Practical, jargon-free tips on saving, investing, budgeting, and building real wealth — no matter where you're starting from.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showArticle('budgeting')">Start Reading</button>
+      <button class="btn-outline" onclick="showPage('about')">About Us</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-n">50K+</span><span class="stat-l">Monthly Readers</span></div>
+    <div class="stat"><span class="stat-n">200+</span><span class="stat-l">Finance Articles</span></div>
+    <div class="stat"><span class="stat-n">$0</span><span class="stat-l">Cost to Read</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Unbiased Advice</span></div>
+  </div>
+
+  <div class="container">
+    <!-- AD PLACEMENT -->
+    <div class="ad-banner">📢 Advertisement — Google AdSense Ad Unit (728×90 Leaderboard)</div>
+
+    <div class="section-head">
+      <h2>Latest Articles</h2>
+      <button class="see-all">See all →</button>
+    </div>
+
+    <div class="articles-grid">
+      <div class="article-card" onclick="showArticle('budgeting')">
+        <div class="card-thumb" style="background:#dcfce7">💰</div>
+        <div class="card-body">
+          <div class="card-cat">Budgeting</div>
+          <h3>The 50/30/20 Rule: How to Budget Your Salary the Smart Way</h3>
+          <p>Stop wondering where your paycheck goes. This simple framework will change how you handle money forever.</p>
+          <div class="card-meta">May 1, 2026 · 8 min read</div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showArticle('investing')">
+        <div class="card-thumb" style="background:#fef9c3">📈</div>
+        <div class="card-body">
+          <div class="card-cat">Investing</div>
+          <h3>How to Start Investing With Just $100 (Complete Beginner Guide)</h3>
+          <p>You don't need thousands of dollars to begin investing. Here's how to get started with what you have.</p>
+          <div class="card-meta">April 28, 2026 · 10 min read</div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showArticle('savings')">
+        <div class="card-thumb" style="background:#dbeafe">🏦</div>
+        <div class="card-body">
+          <div class="card-cat">Savings</div>
+          <h3>7 Proven Ways to Save $1,000 in 30 Days Without Feeling Broke</h3>
+          <p>Real strategies that real people use to save serious cash fast — without giving up everything they enjoy.</p>
+          <div class="card-meta">April 24, 2026 · 7 min read</div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showArticle('debt')">
+        <div class="card-thumb" style="background:#fce7f3">💳</div>
+        <div class="card-body">
+          <div class="card-cat">Debt</div>
+          <h3>Debt Snowball vs Debt Avalanche: Which Method Pays Off Debt Faster?</h3>
+          <p>Two popular debt-payoff strategies compared head-to-head so you can pick the one that fits your life.</p>
+          <div class="card-meta">April 20, 2026 · 9 min read</div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showArticle('sidehustle')">
+        <div class="card-thumb" style="background:#fff7ed">🚀</div>
+        <div class="card-body">
+          <div class="card-cat">Side Hustles</div>
+          <h3>10 Side Hustles You Can Start This Weekend With Zero Upfront Cost</h3>
+          <p>Extra income doesn't require a business degree or startup capital. These ideas work for regular people.</p>
+          <div class="card-meta">April 15, 2026 · 11 min read</div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showArticle('emergency')">
+        <div class="card-thumb" style="background:#f3e8ff">🛡️</div>
+        <div class="card-body">
+          <div class="card-cat">Financial Safety</div>
+          <h3>Why You Need an Emergency Fund (And Exactly How to Build One)</h3>
+          <p>Life is unpredictable. An emergency fund is the single most important step toward financial security.</p>
+          <div class="card-meta">April 10, 2026 · 6 min read</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECOND AD -->
+    <div class="ad-banner" style="margin-top:48px">📢 Advertisement — Google AdSense Ad Unit (728×90)</div>
+
+  </div>
+
+  <div class="newsletter">
+    <h2>Get Weekly Money Tips</h2>
+    <p>Join 50,000+ readers who get our best finance advice every Sunday morning.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="your@email.com">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <div style="height:48px"></div>
+
+</div>
+
+<!-- ===================== ARTICLE PAGES ===================== -->
+<div id="page-article" class="page">
+  <div class="container">
+    <div class="ad-banner">📢 Advertisement — Google AdSense Ad Unit (728×90)</div>
+  </div>
+  <div class="article-layout">
+    <div class="article-main" id="article-content">
+      <!-- Filled by JS -->
+    </div>
+    <div class="article-sidebar">
+      <div class="ad-banner-tall">📢 AdSense<br>300×250<br>Ad Unit</div>
+      <div class="sidebar-widget">
+        <h4>Popular Articles</h4>
+        <a class="sidebar-link" onclick="showArticle('budgeting')">The 50/30/20 Budget Rule Explained</a>
+        <a class="sidebar-link" onclick="showArticle('investing')">How to Start Investing With $100</a>
+        <a class="sidebar-link" onclick="showArticle('savings')">Save $1,000 in 30 Days</a>
+        <a class="sidebar-link" onclick="showArticle('debt')">Debt Snowball vs Avalanche</a>
+        <a class="sidebar-link" onclick="showArticle('sidehustle')">10 Side Hustles This Weekend</a>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Categories</h4>
+        <a class="sidebar-link">💰 Budgeting</a>
+        <a class="sidebar-link">📈 Investing</a>
+        <a class="sidebar-link">🏦 Savings</a>
+        <a class="sidebar-link">💳 Debt</a>
+        <a class="sidebar-link">🚀 Side Hustles</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page">
+  <div class="simple-page">
+    <p class="article-cat">About Us</p>
+    <h1>We Help Everyday People Win With Money</h1>
+    <p class="lead">WealthWise Daily was built on one belief: good financial advice shouldn't be locked behind expensive advisors or confusing jargon.</p>
+
+    <div class="ad-banner">📢 Advertisement — Google AdSense Ad Unit</div>
+
+    <h2>Our Mission</h2>
+    <p>At WealthWise Daily, we publish practical, honest, and actionable personal finance content for people at every income level. Whether you're living paycheck to paycheck or already saving and want to invest smarter — we write for you.</p>
+    <p>We cover budgeting, debt payoff strategies, beginner investing, side hustles, emergency funds, and everything in between. All of our content is written by real humans who have faced real financial challenges.</p>
+
+    <h2>What Makes Us Different</h2>
+    <p>We don't get paid to recommend specific products. We don't push credit card affiliate links. We focus on education first — giving you the knowledge to make your own informed decisions.</p>
+    <p>Our writers research every article carefully and we cite credible sources including the Consumer Financial Protection Bureau (CFPB), IRS guidelines, and established academic research on personal finance.</p>
+
+    <h2>Meet the Team</h2>
+    <div class="team-card">
+      <div class="team-avatar">👩</div>
+      <div class="team-info">
+        <h3>Sarah Mitchell — Founder & Editor</h3>
+        <p>Sarah spent 10 years in corporate finance before starting WealthWise Daily. She's passionate about making financial literacy accessible to everyone, regardless of income or background.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨</div>
+      <div class="team-info">
+        <h3>James Okafor — Senior Finance Writer</h3>
+        <p>James holds a degree in Economics and has written about personal finance for over 6 years. He specializes in investing, retirement planning, and building generational wealth.</p>
+      </div>
+    </div>
+
+    <h2>Contact Us</h2>
+    <p>Have a question, correction, or content suggestion? We'd love to hear from you. Reach us at <strong>hello@wealthwisedaily.com</strong> or use our <span style="color:var(--green);cursor:pointer;text-decoration:underline" onclick="showPage('contact')">contact form</span>.</p>
+  </div>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="page-contact" class="page">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="article-cat">Get In Touch</p>
+      <h1>Contact WealthWise Daily</h1>
+      <p>Have a question, feedback, or a story idea? We read every message and aim to respond within 2 business days.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">hello@wealthwisedaily.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">United States (Remote)</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-label">Response Time</div>
+          <div class="contact-val">Within 2 business days</div>
+        </div>
+      </div>
+      <div class="ad-banner-tall" style="max-width:260px;margin-top:24px">📢 AdSense<br>300×250</div>
+    </div>
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Question about budgeting...">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We\'ll be in touch soon.')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PRIVACY PAGE ===================== -->
+<div id="page-privacy" class="page">
+  <div class="privacy-page">
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated: May 1, 2026</div>
+
+    <p>WealthWise Daily ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We may collect the following types of information:</p>
+    <ul>
+      <li><strong>Usage Data:</strong> Pages visited, time spent on site, browser type, and device information collected automatically via cookies and analytics tools.</li>
+      <li><strong>Email Address:</strong> If you voluntarily subscribe to our newsletter.</li>
+      <li><strong>Contact Form Data:</strong> Name, email, and message content when you reach out to us.</li>
+    </ul>
+
+    <h2>2. Google AdSense & Advertising</h2>
+    <p>We use Google AdSense to display advertisements on our site. Google AdSense uses cookies to serve ads based on your prior visits to our website and other websites on the internet. You may opt out of personalized advertising by visiting <strong>Google's Ads Settings</strong>.</p>
+    <p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits. The use of advertising cookies enables Google and its partners to serve ads to our users based on their visit to our site and other sites on the internet.</p>
+
+    <h2>3. Google Analytics</h2>
+    <p>We use Google Analytics to understand how visitors use our site. Google Analytics collects anonymous data such as page views, session duration, and traffic sources. This data helps us improve our content. Google's privacy policy can be found at <strong>google.com/policies/privacy</strong>.</p>
+
+    <h2>4. Cookies</h2>
+    <p>Our website uses cookies — small text files stored on your device. Cookies help us improve user experience and serve relevant ads. You can control cookies through your browser settings. Disabling cookies may affect some website functionality.</p>
+
+    <h2>5. How We Use Your Information</h2>
+    <ul>
+      <li>To deliver and improve our content</li>
+      <li>To send newsletters (only if you subscribed)</li>
+      <li>To respond to your messages</li>
+      <li>To serve relevant advertising through Google AdSense</li>
+      <li>To analyze website traffic and usage patterns</li>
+    </ul>
+
+    <h2>6. Third-Party Links</h2>
+    <p>Our articles may contain links to external websites. We are not responsible for the privacy practices of those sites. We encourage you to review the privacy policy of any third-party site you visit.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>WealthWise Daily is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has submitted personal information to us, please contact us immediately.</p>
+
+    <h2>8. Your Rights</h2>
+    <p>You have the right to access, correct, or delete any personal information we hold about you. To exercise these rights, contact us at <strong>hello@wealthwisedaily.com</strong>.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date. Continued use of the site after changes constitutes your acceptance of the updated policy.</p>
+
+    <h2>10. Contact Us</h2>
+    <p>If you have questions about this Privacy Policy, please email us at <strong>hello@wealthwisedaily.com</strong>.</p>
+
+    <div class="ad-banner">📢 Advertisement — Google AdSense Ad Unit</div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Wealth<span style="color:var(--green-light)">Wise</span> Daily</div>
+      <p>Smart, practical personal finance advice for everyday people. We help you save more, spend wisely, and build real wealth — one article at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h5>NAVIGATE</h5>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showArticle('budgeting')">Budgeting</button>
+      <button onclick="showArticle('investing')">Investing</button>
+      <button onclick="showArticle('savings')">Savings</button>
+      <button onclick="showArticle('debt')">Debt</button>
+    </div>
+    <div class="footer-col">
+      <h5>COMPANY</h5>
+      <button onclick="showPage('about')">About Us</button>
+      <button onclick="showPage('contact')">Contact</button>
+      <button onclick="showPage('privacy')">Privacy Policy</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WealthWise Daily. All rights reserved.</span>
+    <span>Built for Google AdSense monetization</span>
+  </div>
+</footer>
+
+<script>
+// ===== ARTICLE CONTENT =====
+const articles = {
+  budgeting: {
+    cat: 'Budgeting',
+    title: 'The 50/30/20 Rule: How to Budget Your Salary the Smart Way',
+    date: 'May 1, 2026',
+    readTime: '8 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> The 50/30/20 rule divides your after-tax income into three categories: 50% for needs, 30% for wants, and 20% for savings and debt repayment.</p></div>
+      <p>One of the biggest financial mistakes people make is having no system for their money. Payday arrives, bills get paid, and somehow the rest disappears. Sound familiar? The 50/30/20 rule is designed to solve exactly this problem.</p>
+      <h2>What is the 50/30/20 Rule?</h2>
+      <p>The 50/30/20 rule is a simple budgeting framework popularized by US Senator Elizabeth Warren in her book <em>All Your Worth</em>. It divides your monthly after-tax income into three buckets:</p>
+      <ul>
+        <li><strong>50% — Needs:</strong> Rent/mortgage, groceries, utilities, insurance, minimum loan payments</li>
+        <li><strong>30% — Wants:</strong> Dining out, entertainment, subscriptions, hobbies, vacations</li>
+        <li><strong>20% — Savings & Debt:</strong> Emergency fund, retirement contributions, extra debt payments, investments</li>
+      </ul>
+      <h2>How to Calculate Your Budget</h2>
+      <p>Start with your monthly take-home pay (after taxes). If you earn $4,000/month after tax, your breakdown would be:</p>
+      <ul>
+        <li>Needs (50%): $2,000</li>
+        <li>Wants (30%): $1,200</li>
+        <li>Savings (20%): $800</li>
+      </ul>
+      <h2>What Counts as a "Need"?</h2>
+      <p>Needs are expenses you absolutely cannot avoid — housing, food, transportation to work, utilities, and minimum debt payments. Be honest here. A Netflix subscription is a want, not a need. A gym membership is usually a want unless your doctor prescribed exercise for a health condition.</p>
+      <h3>Common Mistakes People Make</h3>
+      <p>Many people discover that their "needs" exceed 50% of their income. This is a sign that either your fixed costs are too high (consider downsizing housing or refinancing loans) or you're classifying wants as needs.</p>
+      <h2>The 20% Savings Rule</h2>
+      <p>This is where real wealth is built. Automate your savings on payday so the money never reaches your checking account. Start with your employer's 401(k) match if available — that's an instant 50-100% return on your investment.</p>
+      <div class="highlight-box"><p>🏆 <strong>Pro tip:</strong> If 20% savings feels impossible right now, start with 5% and increase by 1% every three months. Small consistent progress beats perfect plans that never start.</p></div>
+      <h2>Is 50/30/20 Right for Everyone?</h2>
+      <p>The 50/30/20 rule is a guideline, not a law. If you have high debt, consider adjusting to 50/20/30 (more toward debt payoff). If you live in a high cost-of-living city, your needs may naturally take 60%. The key is having a conscious, intentional system — not just hoping things work out.</p>
+      <h2>Getting Started Today</h2>
+      <p>Track your last 3 months of spending by category. Add up your needs, wants, and savings. Compare to the 50/30/20 targets. Where are you over? That's your starting point for making changes. No app required — a simple spreadsheet or even pen and paper works fine.</p>
+    `
+  },
+  investing: {
+    cat: 'Investing',
+    title: 'How to Start Investing With Just $100 (Complete Beginner Guide)',
+    date: 'April 28, 2026',
+    readTime: '10 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> You don't need thousands of dollars to start investing. With $100 and a free brokerage account, you can begin building wealth today through index funds and fractional shares.</p></div>
+      <p>The number one reason people don't start investing is believing they don't have enough money. This is a myth that keeps millions of people from building wealth. The truth? $100 invested today is worth far more than $1,000 invested ten years from now — thanks to compound interest.</p>
+      <h2>Step 1: Open a Brokerage Account</h2>
+      <p>Open a free account with a commission-free broker. Fidelity, Schwab, and Vanguard are excellent choices with no account minimums. For beginners, Fidelity is particularly beginner-friendly and offers fractional shares starting at $1.</p>
+      <h2>Step 2: Understand the Investment Options</h2>
+      <ul>
+        <li><strong>Index Funds:</strong> Invest in hundreds of companies at once. Low fees. Recommended for beginners.</li>
+        <li><strong>ETFs (Exchange-Traded Funds):</strong> Similar to index funds but traded like stocks. Great for small amounts.</li>
+        <li><strong>Individual Stocks:</strong> Buying shares of single companies. Higher risk, higher potential reward.</li>
+      </ul>
+      <h2>The Best Investment for Beginners: S&P 500 Index Fund</h2>
+      <p>The S&P 500 tracks the 500 largest US companies. Historically, it has returned an average of 10% per year over the long term. Investing $100/month from age 25 to 65 at 10% average return results in over $637,000. That's the power of starting early.</p>
+      <div class="highlight-box"><p>📈 <strong>Example:</strong> $100 invested in the S&P 500 in 2004 would be worth approximately $750 in 2024 — a 650% return without doing anything at all.</p></div>
+      <h2>Step 3: Set Up Automatic Investing</h2>
+      <p>The best investors aren't the ones who pick the right stocks — they're the ones who invest consistently and don't panic during downturns. Set up an automatic monthly transfer of whatever you can afford. Even $25/month is a powerful habit.</p>
+      <h2>What About Crypto?</h2>
+      <p>Cryptocurrency is extremely volatile. As a beginner, keep crypto to no more than 5-10% of your portfolio if you choose to invest at all. Never invest money you can't afford to lose completely. Build your index fund foundation first.</p>
+      <h2>Tax-Advantaged Accounts</h2>
+      <p>Before a regular brokerage account, max out tax-advantaged accounts: Roth IRA (contributions grow tax-free) and your employer's 401(k) (especially if they match). These accounts save you thousands in taxes over time.</p>
+    `
+  },
+  savings: {
+    cat: 'Savings',
+    title: '7 Proven Ways to Save $1,000 in 30 Days Without Feeling Broke',
+    date: 'April 24, 2026',
+    readTime: '7 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> Saving $1,000 in a month is achievable for most people through a combination of cutting recurring costs, selling unused items, and temporarily boosting income.</p></div>
+      <p>Saving $1,000 in a single month sounds hard, but it's more achievable than most people think. Here are 7 strategies that actually work — without requiring you to live on rice and beans for 30 days.</p>
+      <h2>1. Cancel Subscriptions You've Forgotten About</h2>
+      <p>The average American spends $219/month on subscriptions — many of which they've forgotten about. Check your bank statements for the last 3 months. Cancel everything you haven't actively used. This alone can save $50-200+ per month.</p>
+      <h2>2. The "No Spend Weekend" Challenge</h2>
+      <p>Pick two weekends in the month and spend absolutely zero money. Cook at home, explore free activities, invite friends over instead of going out. Two no-spend weekends can save $100-300 depending on your usual spending.</p>
+      <h2>3. Sell Your Clutter</h2>
+      <p>Go through your home and sell items you haven't used in 12 months. Facebook Marketplace, eBay, and Poshmark are excellent platforms. Most people can raise $200-500 from stuff they don't need. Clothes, electronics, furniture, sports equipment — it all adds up.</p>
+      <div class="highlight-box"><p>🛒 <strong>Quick win:</strong> Electronics are the highest-value items to sell. An old iPhone, gaming console, or laptop sitting in a drawer could be worth $100-400.</p></div>
+      <h2>4. Negotiate Your Bills</h2>
+      <p>Call your internet, phone, and insurance providers and ask for a loyalty discount or to match a competitor's rate. This takes 30 minutes and can save $20-80/month — recurring savings every single month.</p>
+      <h2>5. Meal Prep Every Sunday</h2>
+      <p>The average lunch out costs $12-15. Bringing lunch to work costs $3-4. If you work 20 days a month, that's $180-220 saved. Combine with cooking dinner at home instead of ordering in and you can save $300-400 in one month.</p>
+      <h2>6. Take On a Quick Side Gig</h2>
+      <p>Uber, DoorDash, TaskRabbit, and Fiverr let you earn extra money in your spare hours. Working one extra day per weekend on a delivery app can add $150-300 in a month with relatively little effort.</p>
+      <h2>7. The "Savings First" Method</h2>
+      <p>On payday, immediately transfer your savings goal to a separate account before paying anything else. What you don't see, you don't spend. Open a high-yield savings account (currently offering 4-5% APY) to earn interest on your growing balance.</p>
+    `
+  },
+  debt: {
+    cat: 'Debt',
+    title: 'Debt Snowball vs Debt Avalanche: Which Method Pays Off Debt Faster?',
+    date: 'April 20, 2026',
+    readTime: '9 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> The Debt Avalanche saves more money mathematically. The Debt Snowball wins psychologically. The best method is whichever one you'll actually stick to.</p></div>
+      <p>Carrying multiple debts — credit cards, student loans, car payments — is overwhelming. Two popular payoff strategies have helped millions of people become debt-free: the Debt Snowball and the Debt Avalanche. Here's how each works and which is right for you.</p>
+      <h2>The Debt Snowball Method</h2>
+      <p>Pay minimum payments on all debts. Throw every extra dollar at the smallest debt first. When that's paid off, roll that payment to the next smallest. Repeat until debt-free.</p>
+      <ul>
+        <li><strong>Advantage:</strong> Quick wins build momentum and motivation</li>
+        <li><strong>Disadvantage:</strong> You may pay more interest over time</li>
+        <li><strong>Best for:</strong> People who need encouragement to stay on track</li>
+      </ul>
+      <h2>The Debt Avalanche Method</h2>
+      <p>Pay minimum payments on all debts. Throw every extra dollar at the debt with the highest interest rate first. When that's paid off, move to the next highest rate. Repeat.</p>
+      <ul>
+        <li><strong>Advantage:</strong> Saves the most money in interest — mathematically optimal</li>
+        <li><strong>Disadvantage:</strong> The highest-interest debt may also be large, meaning slow initial progress</li>
+        <li><strong>Best for:</strong> People who are motivated by numbers and long-term savings</li>
+      </ul>
+      <div class="highlight-box"><p>🧮 <strong>Example:</strong> On $20,000 total debt, the Avalanche method can save $1,000-3,000 in interest compared to the Snowball — but the Snowball can keep you more motivated to finish.</p></div>
+      <h2>Which Should You Choose?</h2>
+      <p>Research from the Harvard Business Review found that the Debt Snowball keeps people more motivated because small wins trigger the brain's reward system. If you've tried paying off debt before and quit — choose Snowball. If you're disciplined and data-driven — choose Avalanche.</p>
+      <h2>The Hybrid Approach</h2>
+      <p>Many financial experts suggest starting with the Snowball to build confidence, then switching to the Avalanche once you've eliminated 1-2 smaller debts and have momentum. This gives you the psychological boost AND saves on interest.</p>
+      <h2>The Most Important Step</h2>
+      <p>Stop adding new debt while paying off old debt. Cut up credit cards if necessary. No payoff strategy works if the balance keeps growing. Fix the hole before bailing out the boat.</p>
+    `
+  },
+  sidehustle: {
+    cat: 'Side Hustles',
+    title: '10 Side Hustles You Can Start This Weekend With Zero Upfront Cost',
+    date: 'April 15, 2026',
+    readTime: '11 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> The best side hustles require time, not money. These 10 options have zero startup cost and can generate $200-2,000+ per month depending on how much time you invest.</p></div>
+      <p>A second income stream isn't a luxury anymore — it's a financial safety net. Here are 10 legitimate side hustles that require no startup money, just your time and effort.</p>
+      <h2>1. Freelance Writing ($25-150/hour)</h2>
+      <p>Businesses, blogs, and websites constantly need written content. Start on Upwork or Fiverr with a portfolio of 3-5 sample articles. Finance, health, and tech writing pays the highest rates.</p>
+      <h2>2. Food Delivery ($15-25/hour)</h2>
+      <p>DoorDash, Uber Eats, and Instacart let you earn on your own schedule. Works best in dense urban areas. Many drivers earn $600-1,200/month working evenings and weekends.</p>
+      <h2>3. Virtual Assistant ($15-40/hour)</h2>
+      <p>Help small business owners with email management, scheduling, social media, and data entry — all remotely. No degree required. Find clients on Upwork, LinkedIn, or by reaching out directly to small businesses.</p>
+      <div class="highlight-box"><p>🌟 <strong>High potential:</strong> Experienced VAs who specialize in a niche (like bookkeeping or social media management) regularly charge $50-75/hour.</p></div>
+      <h2>4. Tutoring ($20-80/hour)</h2>
+      <p>If you're strong in any subject — math, science, languages, test prep — you can tutor students online via Zoom. Platforms like Wyzant, Tutor.com, and Preply connect you with students instantly.</p>
+      <h2>5. Print-on-Demand Store</h2>
+      <p>Design T-shirts, mugs, and phone cases with Printify or Printful and sell them on Etsy. No inventory — products are printed and shipped only when someone orders. Takes time to build but becomes passive income.</p>
+      <h2>6. Reselling on eBay/Poshmark</h2>
+      <p>Buy items from thrift stores and garage sales, resell them online for a profit. Known as "retail arbitrage." Experienced resellers make $500-3,000/month and it only requires a good eye for value.</p>
+      <h2>7. Social Media Management ($300-2,000/month per client)</h2>
+      <p>Many local businesses need help with Instagram, Facebook, and TikTok. Offer to manage 2-3 posts per week for $300-500/month. Land 3 clients and you're earning an extra $1,500/month.</p>
+      <h2>8. Dog Walking/Pet Sitting ($15-30/hour)</h2>
+      <p>Rover and Wag connect pet owners with walkers and sitters. Pet sitting (staying at someone's home while they travel) can earn $50-80/night with zero overhead.</p>
+      <h2>9. Transcription ($15-25/hour)</h2>
+      <p>Convert audio or video files into text. Rev.com is the most popular platform. Accuracy and speed improve quickly, and you can do it from anywhere.</p>
+      <h2>10. Start a Niche Blog</h2>
+      <p>A blog in a specific niche (finance, parenting, travel, health) can earn through Google AdSense, affiliate marketing, and sponsored posts. It takes 6-12 months to gain traction but can become significant passive income.</p>
+    `
+  },
+  emergency: {
+    cat: 'Financial Safety',
+    title: 'Why You Need an Emergency Fund (And Exactly How to Build One)',
+    date: 'April 10, 2026',
+    readTime: '6 min read',
+    content: `
+      <div class="highlight-box"><p>💡 <strong>Key takeaway:</strong> An emergency fund of 3-6 months of expenses is the foundation of financial security. Without it, any unexpected event can derail your entire financial plan.</p></div>
+      <p>Your car breaks down. You get laid off. A medical bill arrives. Life is unpredictable, and without an emergency fund, any one of these events can send you into credit card debt — or worse. An emergency fund is not optional. It's the foundation everything else is built on.</p>
+      <h2>How Much Should You Save?</h2>
+      <p>The standard recommendation is 3-6 months of living expenses. If your monthly expenses are $3,000, your emergency fund target is $9,000-$18,000.</p>
+      <ul>
+        <li><strong>3 months:</strong> Minimum. Good if you have a stable job, no dependents, low fixed costs</li>
+        <li><strong>6 months:</strong> Recommended for most people</li>
+        <li><strong>12 months:</strong> Ideal if self-employed, single income household, or in an unstable industry</li>
+      </ul>
+      <h2>Where to Keep Your Emergency Fund</h2>
+      <p>A high-yield savings account (HYSA) is the best option. As of 2026, many HYSAs offer 4-5% APY — meaning your emergency fund earns meaningful interest while staying accessible. Never invest your emergency fund in stocks — you may need it when the market is down.</p>
+      <div class="highlight-box"><p>🏦 <strong>Top HYSAs in 2026:</strong> Marcus by Goldman Sachs, Ally Bank, and SoFi regularly offer competitive rates. Compare on Bankrate.com.</p></div>
+      <h2>Building It When Money is Tight</h2>
+      <p>Even $500 is a meaningful start — it covers most car repairs or minor emergencies. Start with a goal of $1,000, then build to one month's expenses, then three. Every $50 transferred is progress.</p>
+      <h2>Step-by-Step Emergency Fund Plan</h2>
+      <ol>
+        <li>Open a dedicated HYSA — separate from your checking account</li>
+        <li>Set up automatic transfer of $50-200 on payday</li>
+        <li>Send any windfalls (tax refunds, bonuses, gifts) directly to the fund</li>
+        <li>Avoid touching it unless it's a genuine emergency</li>
+        <li>Replenish immediately after using it</li>
+      </ol>
+      <h2>What Counts as an Emergency?</h2>
+      <p>Job loss, medical emergency, critical car or home repair, unexpected travel for a family crisis. A sale at your favorite store is NOT an emergency. Christmas is not an emergency — it happens every year. Be honest with yourself about what qualifies.</p>
+    `
+  }
+};
+
+// ===== PAGE NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (document.getElementById('nav-' + page)) {
+    document.getElementById('nav-' + page).classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+function showArticle(key) {
+  const a = articles[key];
+  if (!a) return;
+  document.getElementById('article-content').innerHTML = `
+    <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+    <div class="article-cat">${a.cat}</div>
+    <h1>${a.title}</h1>
+    <div class="article-byline">By WealthWise Daily Team &nbsp;·&nbsp; ${a.date} &nbsp;·&nbsp; ${a.readTime}</div>
+    <div class="article-body">${a.content}</div>
+    <div class="ad-banner" style="margin-top:40px">📢 Advertisement — Google AdSense Ad Unit (728×90)</div>
+  `;
+  showPage('article');
+}
+</script>
+</body>
+</html>
